@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gv-purple: #331391;
+  --color-gv-purple-dark: #1f2b7b;
+  --color-gv-orange: #e96914;
+  --color-gv-orange-light: #f27420;
+  --color-gv-teal: #00c0a3;
+  --color-gv-dark: #16161a;
+  --color-gv-muted: #7f8192;
+  --font-display: "Sriracha", cursive;
+  --font-body: "DM Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-gv-dark);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-gv-purple) 25%, white);
+}
+
+.gv-gradient-text {
+  background: linear-gradient(135deg, var(--color-gv-purple), var(--color-gv-orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gv-section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.gv-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--color-gv-orange), var(--color-gv-orange-light));
+  color: white;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-gv-orange) 35%, transparent);
+}
+
+.gv-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-gv-orange) 45%, transparent);
+}
+
+.gv-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-gv-purple);
+  color: var(--color-gv-purple);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.gv-btn-secondary:hover {
+  background: var(--color-gv-purple);
+  color: white;
+}
+
+.gv-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  background: white;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gv-input:focus {
+  outline: none;
+  border-color: var(--color-gv-purple);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gv-purple) 15%, transparent);
+}
+
+.gv-input.error {
+  border-color: #ef4444;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scrolldown {
+  0% { transform: rotate(45deg) translate(-4px, -4px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: rotate(45deg) translate(4px, 4px); opacity: 0; }
+}
+
+.scroll-cue {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-right: 3px solid white;
+  border-bottom: 3px solid white;
+  transform: rotate(45deg);
+  animation: scrolldown 1.2s ease-in-out infinite;
+}
+
+@keyframes spin-logo {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-spin-logo {
+  animation: spin-logo 3s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 12s linear infinite;
+}
+
+/* Custom cursor — desktop only */
+body.gv-custom-cursor,
+body.gv-custom-cursor * {
+  cursor: none !important;
+}
+
+.gv-cursor {
+  will-change: transform;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  body.gv-custom-cursor,
+  body.gv-custom-cursor * {
+    cursor: auto !important;
+  }
+}
+
+/* Mobile safe area for sticky register bar */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
